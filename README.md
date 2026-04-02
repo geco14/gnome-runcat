@@ -1,80 +1,105 @@
 <img height="165" src="src/resources/se.kolesnikov.runcat.svg" alt="RunCat for GNOME Shell Logo" align="right" />
 
-# RunCat for GNOME Shell
+# RunCat for GNOME Shell — Extended Monitoring Fork
 
-**RunCat** provides a key-frame animation to the GNOME Shell top bar. \
+> **This is a personal fork** of [win0err/gnome-runcat](https://github.com/win0err/gnome-runcat) maintained by [@geco14](https://github.com/geco14).
+> It extends the original extension with detailed system monitoring directly in the GNOME top bar menu.
+
+**RunCat** provides a key-frame animation to the GNOME Shell top bar.
 Animation speed changes depending on CPU usage.
 
 <br />
 
 ![RunCat for GNOME Shell](assets/runcat-header.gif)
 
-## Installation
+## What's new in this fork
 
-This is the recommended method for installation, as it doesn't require the build dependencies for installation. You can install this extension by visiting [the GNOME Shell Extensions page](https://extensions.gnome.org/extension/2986/runcat/) for this extension.
+### CPU
+- **User / kernel breakdown** — shows how much CPU is used by user processes vs the kernel (`user: X% | sys: Y%`)
+- **Package temperature** — reads from `/sys/class/hwmon` via `coretemp` (Intel) or `k10temp` (AMD)
 
-[<img src="assets/get-it-on-ego.png" height="100">](https://extensions.gnome.org/extension/2986/runcat/)
+### GPU
+- **Multi-backend support** — AMD discrete, NVIDIA discrete, and Intel iGPU are all detected and shown simultaneously
+- **AMD** — utilization via `gpu_busy_percent`, VRAM via `mem_info_vram_*`, temperature via the card's hwmon
+- **NVIDIA** — utilization, VRAM and temperature via `nvidia-smi`
+- **Intel iGPU** — frequency-based load (`gt_cur_freq_mhz / gt_max_freq_mhz`); no dedicated temperature sensor on iGPU
 
-### Manual installation
+### Network
+- Download (↓) and upload (↑) speed in real time, calculated from `/proc/net/dev` across all physical interfaces
 
-#### From source code
-If you want to install the extension from sources, clone [the RunCat repository](https://github.com/win0err/gnome-runcat), navigate to the cloned directory and run, you need `npm` installed:
-```bash
-$ npm i # one time only
-$ make install
-```
+### Disk
+- **Space usage** — used / total for any configurable mount point (default: `/`)
+- **Read / write speed** — aggregated I/O across all physical disks from `/proc/diskstats`
 
-#### Release ZIP-archive
-If you want to install the extension from release zip-archive,
-download `runcat@kolesnikov.se.shell-extension.zip` from [the releases section](https://github.com/win0err/gnome-runcat/releases) and run:
-```bash
-$ gnome-extensions install path/to/runcat@kolesnikov.se.shell-extension.zip --force
-```
+### Settings
+Every new feature can be toggled independently from the extension preferences:
 
-#### After installation:
-1. Restart the GNOME Shell:
-    - <kbd>ALT</kbd>+<kbd>F2</kbd> to open the command prompt, and enter <kbd>r</kbd> to restart the GNOME Shell (available on Xorg only);
-    - or Log Out, then Log In, if GNOME Shell won't restart;
-2. Enable the extension:
-    - Open GNOME Extensions → RunCat → On;
-    - or Run in terminal: `gnome-extensions enable runcat@kolesnikov.se`.
-
-
-### Manage RunCat preferences
-- Right-click on the extension button on the top bar → Settings;
-- or Open GNOME Extensions → RunCat → ⚙️;
-- or Open [RunCat on GNOME Extensions portal](https://extensions.gnome.org/extension/2986/runcat/) → ⚙️;
-- or Manage directly in `dconf`: `dconf list /org/gnome/shell/extensions/runcat/`.
-
-## Translations
-
-### Working with existing translations
-
-`make translations` command extracts translatable strings and updates existing translations.
-Make sure that you've run this command before pushing changes.
-
-- `make po/messages.pot` command extracts translatable strings;
-- `make po/*.po` command updates existing translations.
-
-### Starting new translation
-
-To create a new translation file, use the following command: \
-`msginit -i po/messages.pot -l <locale> --no-translator -o po/<locale>.po`.
-
-#### Examples
-**Spanish** locale: `msginit -i po/messages.pot -l es --no-translator -o po/es.po`. \
-**Spanish (Argentina)** locale: `msginit -i po/messages.pot -l es_AR --no-translator -o po/es_AR.po`.
-
-### Useful commands for developers
-
-You need to install project JS dependencies first: `npm i`
-
-- `npm run test` — run all available tests;
-- `npm run test:typecheck` — check types;
-- `npm run test:lint` — lint project files.
-
-## macOS version
-Thanks to [Takuto Nakamura](https://github.com/Kyome22/menubar_runcat) for [the macOS version](https://kyome.io/runcat/index.html) and cat images.
+| Setting | Description |
+|---|---|
+| CPU usage | Show / hide the CPU row |
+| CPU user/kernel breakdown | Show `user: X% \| sys: Y%` detail |
+| CPU temperature | Show package temperature |
+| RAM usage | Show / hide RAM row |
+| Discrete GPU | Show AMD or NVIDIA GPU (expandable) |
+| → GPU temperature | Show GPU °C |
+| → VRAM usage | Show used / total VRAM |
+| Intel iGPU | Show Intel integrated GPU row |
+| Network speed | Show ↓ / ↑ speed |
+| Disk (expandable) | Show / hide disk section |
+| → Disk space | Show used / total for mount point |
+| → Disk I/O | Show R/W speed |
+| → Mount point | Configurable (default: `/`) |
 
 ---
-_Developed by [Sergei Kolesnikov](https://github.com/win0err)_
+
+## Installation
+
+### From source (this fork)
+
+```bash
+git clone https://github.com/geco14/gnome-runcat.git
+cd gnome-runcat
+npm i
+make install
+```
+
+Then restart GNOME Shell and enable the extension:
+```bash
+gnome-extensions enable runcat@kolesnikov.se
+```
+
+> **Note:** after installation, recompile the GSettings schema:
+> ```bash
+> glib-compile-schemas ~/.local/share/gnome-shell/extensions/runcat@kolesnikov.se/schemas/
+> ```
+> or simply run `make install` which handles this automatically.
+
+### Managing preferences
+- Right-click the extension icon on the top bar → **Settings**
+- Or: GNOME Extensions → RunCat → ⚙️
+- Or directly via dconf: `dconf list /org/gnome/shell/extensions/runcat/`
+
+---
+
+## Development
+
+```bash
+npm i              # install dependencies (once)
+npm run build      # compile TypeScript
+npm run test       # run all tests
+npm run test:lint  # lint only
+```
+
+---
+
+## Credits
+
+Original extension by [Sergei Kolesnikov](https://github.com/win0err) — [win0err/gnome-runcat](https://github.com/win0err/gnome-runcat)
+
+Cat images by [Takuto Nakamura](https://github.com/Kyome22) — [macOS RunCat](https://kyome.io/runcat/index.html)
+
+Extended monitoring fork by [@geco14](https://github.com/geco14)
+
+---
+
+_Licensed under [GPL-3.0](LICENSE)_
