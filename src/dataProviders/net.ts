@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 geco14 <https://github.com/geco14>
 import Gio from 'gi://Gio'
 import { LOG_PREFIX } from '../constants.js'
 
