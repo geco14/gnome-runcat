@@ -71,6 +71,99 @@
 
         <child>
             <object class="AdwPreferencesGroup">
+                <property name="title" translatable="yes">Monitoring</property>
+                <property name="description" translatable="yes">Choose which items to show in the menu</property>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-cpu">
+                        <property name="title" translatable="yes">CPU usage</property>
+                        <property name="subtitle" translatable="yes">Total, user and kernel usage percentage</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-cpu-breakdown">
+                        <property name="title" translatable="yes">CPU user/kernel breakdown</property>
+                        <property name="subtitle" translatable="yes">Show user and system time separately</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-cpu-temp">
+                        <property name="title" translatable="yes">CPU temperature</property>
+                        <property name="subtitle" translatable="yes">Package temperature (requires coretemp/k10temp)</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-ram">
+                        <property name="title" translatable="yes">RAM usage</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwExpanderRow" id="show-gpu">
+                        <property name="show_enable_switch">True</property>
+                        <property name="title" translatable="yes">Discrete GPU</property>
+                        <property name="subtitle" translatable="yes">AMD or NVIDIA dedicated GPU</property>
+                        <child>
+                            <object class="AdwSwitchRow" id="show-gpu-temp">
+                                <property name="title" translatable="yes">GPU temperature</property>
+                            </object>
+                        </child>
+                        <child>
+                            <object class="AdwSwitchRow" id="show-gpu-mem">
+                                <property name="title" translatable="yes">VRAM usage</property>
+                                <property name="subtitle" translatable="yes">Video memory used / total</property>
+                            </object>
+                        </child>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-igpu">
+                        <property name="title" translatable="yes">Intel iGPU</property>
+                        <property name="subtitle" translatable="yes">Integrated GPU frequency-based load</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwSwitchRow" id="show-net">
+                        <property name="title" translatable="yes">Network speed</property>
+                        <property name="subtitle" translatable="yes">Download and upload speed across all interfaces</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="AdwExpanderRow" id="show-disk">
+                        <property name="show_enable_switch">True</property>
+                        <property name="title" translatable="yes">Disk</property>
+                        <child>
+                            <object class="AdwSwitchRow" id="show-disk-space">
+                                <property name="title" translatable="yes">Disk space usage</property>
+                                <property name="subtitle" translatable="yes">Used / total for the selected mount point</property>
+                            </object>
+                        </child>
+                        <child>
+                            <object class="AdwSwitchRow" id="show-disk-io">
+                                <property name="title" translatable="yes">Disk read/write speed</property>
+                                <property name="subtitle" translatable="yes">Aggregated I/O across all physical disks</property>
+                            </object>
+                        </child>
+                        <child>
+                            <object class="AdwEntryRow" id="disk-mount">
+                                <property name="title" translatable="yes">Mount point</property>
+                                <property name="text">/</property>
+                                <property name="show-apply-button">True</property>
+                            </object>
+                        </child>
+                    </object>
+                </child>
+            </object>
+        </child>
+
+        <child>
+            <object class="AdwPreferencesGroup">
                 <property name="title" translatable="yes">Reset preferences</property>
                 <property name="description" translatable="yes">Reset RunCat preferences to defaults</property>
                 <property name="header-suffix">

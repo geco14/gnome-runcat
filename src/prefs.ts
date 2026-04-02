@@ -99,6 +99,49 @@ export default class RunCatPreferences extends ExtensionPreferences {
 			Gio.SettingsBindFlags.DEFAULT,
 		)
 
+		// Monitoring items — simple switches
+		for (const key of [
+			gioSettingsKeys.monitorItems.SHOW_CPU,
+			gioSettingsKeys.monitorItems.SHOW_CPU_BREAKDOWN,
+			gioSettingsKeys.monitorItems.SHOW_CPU_TEMP,
+			gioSettingsKeys.monitorItems.SHOW_RAM,
+			gioSettingsKeys.monitorItems.SHOW_GPU_TEMP,
+			gioSettingsKeys.monitorItems.SHOW_GPU_MEM,
+			gioSettingsKeys.monitorItems.SHOW_IGPU,
+			gioSettingsKeys.monitorItems.SHOW_NET,
+			gioSettingsKeys.monitorItems.SHOW_DISK_SPACE,
+			gioSettingsKeys.monitorItems.SHOW_DISK_IO,
+		]) {
+			this.#settings!.bind(
+				key,
+				this.#builder!.get_object<Adw.SwitchRow>(key),
+				'active',
+				Gio.SettingsBindFlags.DEFAULT,
+			)
+		}
+
+		// GPU: expander (enable-expansion = show-gpu)
+		this.#settings!.bind(
+			gioSettingsKeys.monitorItems.SHOW_GPU,
+			this.#builder!.get_object<Adw.ExpanderRow>(gioSettingsKeys.monitorItems.SHOW_GPU),
+			'enable-expansion',
+			Gio.SettingsBindFlags.DEFAULT,
+		)
+
+		// Disk: expander + sub-switches + mount entry
+		this.#settings!.bind(
+			gioSettingsKeys.monitorItems.SHOW_DISK,
+			this.#builder!.get_object<Adw.ExpanderRow>(gioSettingsKeys.monitorItems.SHOW_DISK),
+			'enable-expansion',
+			Gio.SettingsBindFlags.DEFAULT,
+		)
+		this.#settings!.bind(
+			gioSettingsKeys.monitorItems.DISK_MOUNT,
+			this.#builder!.get_object<Adw.EntryRow>(gioSettingsKeys.monitorItems.DISK_MOUNT),
+			'text',
+			Gio.SettingsBindFlags.DEFAULT,
+		)
+
 		// Reset
 		this.#builder!.get_object<Gtk.Button>('reset').connect('clicked', () => {
 			// Idle Threshold
@@ -112,6 +155,11 @@ export default class RunCatPreferences extends ExtensionPreferences {
 
 			// Custom system monitor command
 			this.#settings!.reset(gioSettingsKeys.customSystemMonitor.COMMAND)
+
+			// Monitor items
+			for (const key of Object.values(gioSettingsKeys.monitorItems)) {
+				this.#settings!.reset(key)
+			}
 
 			// Displaying Items
 			this.#settings!.reset(gioSettingsKeys.DISPLAYING_ITEMS)
