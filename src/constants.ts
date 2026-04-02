@@ -25,6 +25,21 @@ export const gioSettingsKeys = {
 		ENABLED: 'custom-system-monitor-enabled',
 		COMMAND: 'custom-system-monitor-command',
 	},
+	monitorItems: {
+		SHOW_CPU: 'show-cpu',
+		SHOW_CPU_BREAKDOWN: 'show-cpu-breakdown',
+		SHOW_CPU_TEMP: 'show-cpu-temp',
+		SHOW_RAM: 'show-ram',
+		SHOW_GPU: 'show-gpu',
+		SHOW_GPU_TEMP: 'show-gpu-temp',
+		SHOW_GPU_MEM: 'show-gpu-mem',
+		SHOW_IGPU: 'show-igpu',
+		SHOW_NET: 'show-net',
+		SHOW_DISK: 'show-disk',
+		SHOW_DISK_SPACE: 'show-disk-space',
+		SHOW_DISK_IO: 'show-disk-io',
+		DISK_MOUNT: 'disk-mount',
+	},
 } as const
 
 export const SYSTEM_MONITOR_COMMAND = 'gnome-system-monitor -r'

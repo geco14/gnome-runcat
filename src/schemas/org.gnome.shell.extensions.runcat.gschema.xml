@@ -35,5 +35,58 @@
 			<default>'gnome-system-monitor -r'</default>
 			<summary>Custom system monitor command</summary>
 		</key>
+
+		<key name="show-cpu" type="b">
+			<default>true</default>
+			<summary>Show CPU usage in menu</summary>
+		</key>
+		<key name="show-cpu-breakdown" type="b">
+			<default>true</default>
+			<summary>Show CPU user/kernel breakdown</summary>
+		</key>
+		<key name="show-cpu-temp" type="b">
+			<default>true</default>
+			<summary>Show CPU temperature</summary>
+		</key>
+		<key name="show-ram" type="b">
+			<default>true</default>
+			<summary>Show RAM usage in menu</summary>
+		</key>
+		<key name="show-gpu" type="b">
+			<default>true</default>
+			<summary>Show discrete GPU usage in menu</summary>
+		</key>
+		<key name="show-gpu-temp" type="b">
+			<default>true</default>
+			<summary>Show GPU temperature</summary>
+		</key>
+		<key name="show-gpu-mem" type="b">
+			<default>true</default>
+			<summary>Show GPU VRAM usage</summary>
+		</key>
+		<key name="show-igpu" type="b">
+			<default>true</default>
+			<summary>Show Intel integrated GPU in menu</summary>
+		</key>
+		<key name="show-net" type="b">
+			<default>true</default>
+			<summary>Show network speed in menu</summary>
+		</key>
+		<key name="show-disk" type="b">
+			<default>true</default>
+			<summary>Show disk section in menu</summary>
+		</key>
+		<key name="show-disk-space" type="b">
+			<default>true</default>
+			<summary>Show disk space usage</summary>
+		</key>
+		<key name="show-disk-io" type="b">
+			<default>true</default>
+			<summary>Show disk read/write speed</summary>
+		</key>
+		<key name="disk-mount" type="s">
+			<default>'/'</default>
+			<summary>Disk mount point to monitor for space usage</summary>
+		</key>
 	</schema>
 </schemalist>
