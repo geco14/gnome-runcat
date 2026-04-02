@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-runcat-extension 31\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-25 18:51+0300\n"
+"POT-Creation-Date: 2026-04-02 23:53+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,20 +17,20 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/indicator.ts:156
+#: src/indicator.ts:257
 msgid "Open System Monitor"
 msgstr ""
 
-#: src/indicator.ts:167
+#: src/indicator.ts:268
 #, javascript-format
 msgid "Execution of “%s” failed"
 msgstr ""
 
-#: src/indicator.ts:178
+#: src/indicator.ts:279
 msgid "Settings"
 msgstr ""
 
-#: src/indicator.ts:183
+#: src/indicator.ts:284
 msgid "Failed to open extension settings"
 msgstr ""
 
@@ -38,7 +38,7 @@ msgstr ""
 msgid "RunCat Settings"
 msgstr ""
 
-#: src/prefs.ts:140
+#: src/prefs.ts:188
 msgid "Version"
 msgstr ""
 
@@ -87,29 +87,125 @@ msgid "Available when speed is not inverted"
 msgstr ""
 
 #: src/resources/ui/preferences.ui:74
-msgid "Reset preferences"
+msgid "Monitoring"
 msgstr ""
 
 #: src/resources/ui/preferences.ui:75
-msgid "Reset RunCat preferences to defaults"
+msgid "Choose which items to show in the menu"
 msgstr ""
 
-#: src/resources/ui/preferences.ui:88
-msgid "Reset"
+#: src/resources/ui/preferences.ui:79
+msgid "CPU usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:80
+msgid "Total, user and kernel usage percentage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:86
+msgid "CPU user/kernel breakdown"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:87
+msgid "Show user and system time separately"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:93
+msgid "CPU temperature"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:94
+msgid "Package temperature (requires coretemp/k10temp)"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:100
+msgid "RAM usage"
 msgstr ""
 
 #: src/resources/ui/preferences.ui:107
-msgid "The cat tells you the CPU usage by running speed"
+msgid "Discrete GPU"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:108
+msgid "AMD or NVIDIA dedicated GPU"
 msgstr ""
 
 #: src/resources/ui/preferences.ui:111
-msgid "Visit RunCat's GitHub page"
+msgid "GPU temperature"
 msgstr ""
 
-#: src/resources/ui/preferences.ui:121
-msgid "Visit Homepage"
+#: src/resources/ui/preferences.ui:116
+msgid "VRAM usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:117
+msgid "Video memory used / total"
 msgstr ""
 
 #: src/resources/ui/preferences.ui:125
+msgid "Intel iGPU"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:126
+msgid "Integrated GPU frequency-based load"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:132
+msgid "Network speed"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:133
+msgid "Download and upload speed across all interfaces"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:140
+msgid "Disk"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:143
+msgid "Disk space usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:144
+msgid "Used / total for the selected mount point"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:149
+msgid "Disk read/write speed"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:150
+msgid "Aggregated I/O across all physical disks"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:155
+msgid "Mount point"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:167
+msgid "Reset preferences"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:168
+msgid "Reset RunCat preferences to defaults"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:181
+msgid "Reset"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:201
+msgid "The cat tells you the CPU usage by running speed"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:206
+msgid "Visit RunCat's GitHub page"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:216
+msgid "Visit Homepage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:220
 msgid "About RunCat"
 msgstr ""

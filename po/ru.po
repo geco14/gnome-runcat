@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-runcat-extension 20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-25 18:09+0300\n"
+"POT-Creation-Date: 2026-04-02 23:53+0200\n"
 "PO-Revision-Date: 2022-09-30 19:16+0300\n"
 "Last-Translator: Sergei Kolesnikov <sergei@kolesnikov.se>\n"
 "Language-Team: Russian\n"
@@ -18,20 +18,20 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2)\n"
 
-#: src/indicator.ts:156
+#: src/indicator.ts:257
 msgid "Open System Monitor"
 msgstr "Открыть Системный монитор"
 
-#: src/indicator.ts:167
+#: src/indicator.ts:268
 #, javascript-format
 msgid "Execution of “%s” failed"
 msgstr "Не удалось выполнить «%s»"
 
-#: src/indicator.ts:178
+#: src/indicator.ts:279
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/indicator.ts:183
+#: src/indicator.ts:284
 msgid "Failed to open extension settings"
 msgstr "Не удалось открыть настройки расширения"
 
@@ -39,7 +39,7 @@ msgstr "Не удалось открыть настройки расширени
 msgid "RunCat Settings"
 msgstr "Настройки RunCat"
 
-#: src/prefs.ts:140
+#: src/prefs.ts:188
 msgid "Version"
 msgstr "Версия"
 
@@ -88,31 +88,128 @@ msgid "Available when speed is not inverted"
 msgstr "Доступен, когда скорость не инвертирована"
 
 #: src/resources/ui/preferences.ui:74
+msgid "Monitoring"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:75
+msgid "Choose which items to show in the menu"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:79
+msgid "CPU usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:80
+msgid "Total, user and kernel usage percentage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:86
+msgid "CPU user/kernel breakdown"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:87
+msgid "Show user and system time separately"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:93
+msgid "CPU temperature"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:94
+msgid "Package temperature (requires coretemp/k10temp)"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:100
+msgid "RAM usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:107
+msgid "Discrete GPU"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:108
+msgid "AMD or NVIDIA dedicated GPU"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:111
+msgid "GPU temperature"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:116
+msgid "VRAM usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:117
+msgid "Video memory used / total"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:125
+msgid "Intel iGPU"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:126
+msgid "Integrated GPU frequency-based load"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:132
+#, fuzzy
+msgid "Network speed"
+msgstr "Инвертировать скорость"
+
+#: src/resources/ui/preferences.ui:133
+msgid "Download and upload speed across all interfaces"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:140
+msgid "Disk"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:143
+msgid "Disk space usage"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:144
+msgid "Used / total for the selected mount point"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:149
+msgid "Disk read/write speed"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:150
+msgid "Aggregated I/O across all physical disks"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:155
+msgid "Mount point"
+msgstr ""
+
+#: src/resources/ui/preferences.ui:167
 msgid "Reset preferences"
 msgstr "Сбросить настройки"
 
-#: src/resources/ui/preferences.ui:75
+#: src/resources/ui/preferences.ui:168
 msgid "Reset RunCat preferences to defaults"
 msgstr "Сбросить настройки RunCat к значениям по умолчанию"
 
-#: src/resources/ui/preferences.ui:88
+#: src/resources/ui/preferences.ui:181
 msgid "Reset"
 msgstr "Сбросить"
 
-#: src/resources/ui/preferences.ui:107
+#: src/resources/ui/preferences.ui:201
 msgid "The cat tells you the CPU usage by running speed"
 msgstr ""
 "Котик, который показывает загрузку\n"
 " процессора скоростью бега"
 
-#: src/resources/ui/preferences.ui:111
+#: src/resources/ui/preferences.ui:206
 msgid "Visit RunCat's GitHub page"
 msgstr "Посетить страницу RunCat на GitHub"
 
-#: src/resources/ui/preferences.ui:121
+#: src/resources/ui/preferences.ui:216
 msgid "Visit Homepage"
 msgstr "Открыть домашнюю страницу"
 
-#: src/resources/ui/preferences.ui:125
+#: src/resources/ui/preferences.ui:220
 msgid "About RunCat"
 msgstr "О RunCat"
